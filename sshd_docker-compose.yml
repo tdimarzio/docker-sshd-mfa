@@ -1,0 +1,18 @@
+services:
+  docker_sshd:
+    image: ubuntu:latest
+    container_name: docker_sshd
+    hostname: docker-sshd
+    network_mode: bridge
+    init: true
+    restart: unless-stopped
+    stdin_open: true
+    tty: true
+    ports:
+      - "2222:2222"
+    volumes:
+      - ./config:/data
+      - ./boot.sh:/boot.sh:ro
+    environment:
+      - DEBIAN_FRONTEND=noninteractive
+    entrypoint: ["/bin/bash", "/boot.sh"]
