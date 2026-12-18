@@ -77,8 +77,8 @@ Pick **one** of the two methods. In both, the host folder used below is `/volume
 ### Method A: Container Manager (DSM 7.2+)
 
 1. Open **Container Manager > Project > Create**.
-2. Project name: `sshd`. Path: `/docker/sshd`. Source: **Use existing docker-compose.yml** (the file you uploaded; it must be named exactly `docker-compose.yml`).
-3. Click through the remaining pages (skip Web Station) and finish. The project builds and starts the container.
+2. Project name: `sshd`. Path: `/docker/sshd`. For the compose source, use the wizard's file browser to select the compose file you uploaded (any file name works).
+3. Click through the remaining pages (skip Web Station) and finish. The project builds and starts the container. Container Manager writes its own `compose.yaml` into the project folder; if you change settings later, edit that generated file (or the project in Container Manager) rather than your original upload.
 4. Open **Container > docker_sshd > Details > Terminal**, create a new terminal session running `bash`, and run:
 
    ```bash
